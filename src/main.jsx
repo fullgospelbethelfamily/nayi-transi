@@ -9,6 +9,7 @@ function App(){
  const [email,setEmail]=useState(''),[password,setPassword]=useState('');
  const [kind,setKind]=useState('parcel'),[vehicle,setVehicle]=useState('bicycle'),[pickup,setPickup]=useState('Zebediela'),[destination,setDestination]=useState(''),[distance,setDistance]=useState('3'),[route,setRoute]=useState('main_road'),[notes,setNotes]=useState('');
  const [shopId,setShopId]=useState(''),[address,setAddress]=useState(''),[cart,setCart]=useState({}),[specialItems,setSpecialItems]=useState('');
+ const [transportPay,setTransportPay]=useState('cash_on_arrival');
  const notify=t=>{setMsg(t);};
  useEffect(()=>{if(!supabase){notify('App database connection needs to be configured by the administrator.');return;}supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe();},[]);
  useEffect(()=>{if(session) loadRole();},[session]);
